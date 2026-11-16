@@ -14,7 +14,9 @@ CS6120 NLP 수업 final project다. `NLP` 브랜치 전체가 이 프로젝트�
 
 데이터는 Baldur's Gate 3 공식 영한 localization 대조 시트다. handle 기준으로 영어와 한국어가 정렬되어 있고 총 232,878줄이며 대사, UI, tooltip 등이 섞여 있다. stat 프로젝트는 약 100문장으로 실험하지만 NLP 쪽은 거기에 묶이지 않고 전체 데이터를 쓴다.
 
-어떤 모델을 fine-tuning할지와 평가를 무엇으로 할지는 아직 정하지 않았고, 작은 pilot을 돌려 보고 정한다. 평가는 수업에서 배운 BLEU와 BERT 기반 지표를 쓰는 쪽으로 갈 것 같다.
+어떤 모델을 fine-tuning할지는 아직 정하지 않았고, 작은 pilot을 돌려 보고 정한다. 평가는 수업에서 배운 BLEU와 BERT 기반 지표(BERTScore)를 써서 공식 한국어 번역과 비교한다.
+
+2026-11-16에 proposal대로 가기로 다시 확인했다. Proposal은 통과된 상태이고 범위는 더 키우지 않는다. Fine-tuning은 본인 컴퓨터의 GPU(12~16GB)로 한다. 제출물은 report, 발표와 슬라이드, 코드이고 마감은 12월 첫째 주다. 할 일과 milestone은 `TODO.md`에 있다.
 
 제목 후보와 proposal에 쓴 문구는 `docs/proposal.md`에 있다.
 
@@ -26,7 +28,11 @@ dialog 구조 자료(bg3-dialog-flowchart 레포)도 쓰지 않기로 했다. �
 
 ## 아직 정하지 않은 것
 
-fine-tuning할 MT 모델, 비교할 LLM과 prompt, 데이터에서 어떤 줄을 쓸지(대사만 쓸지, UI와 tooltip도 넣을지), train/dev/test 분할 방식, 평가 지표의 최종 구성은 아직 정하지 않았다. 수업의 final project 요구사항(제출물, 마감, 채점 기준)도 아직 여기에 정리되어 있지 않다.
+fine-tuning할 MT 모델, 비교할 LLM과 prompt, 데이터에서 어떤 줄을 쓸지(대사만 쓸지, UI와 tooltip도 넣을지), train/dev/test 분할 방식은 아직 정하지 않았다. 수업의 final project 요구사항 중 정확한 마감일, report 형식, 채점 기준은 아직 확인하지 않았다.
+
+## AI 사용
+
+수업의 AI Tool Usage Policy를 기준으로 하되 현실적인 선에서 쓴다. 핵심 흐름은 직접 배우면서 쓰고 Claude에게 전부 맡기지 않는다. 역할 분담은 `TODO.md`에, 사용 기록은 `docs/ai-usage-log.md`에 있다.
 
 ## 데이터에서 확인한 사실
 
@@ -57,10 +63,12 @@ markup이 섞여 있다. 16.0%의 줄에 `<i>`, `<b>`, `<br>`, `<LSTag>` 같은 
 ```
 README.md              이 문서
 CLAUDE.md              이 브랜치에서 일하는 agent용 메모
+TODO.md                milestone별 할 일과 역할 분담
 requirements.txt       지금은 데이터 확인에 필요한 것만 있음
 docs/
   proposal.md          proposal에 쓴 제목 후보와 문구
   dialog-flowchart.md  bg3-dialog-flowchart 레포를 살펴본 기록 (쓰지 않기로 함)
+  ai-usage-log.md      AI 사용 기록
 scripts/
   common.py            원본 위치, 컬럼 이름, loader
   inspect_data.py      원본을 읽어 위 숫자를 출력 (동작함)
