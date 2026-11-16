@@ -68,6 +68,6 @@ Baldur's Gate 3의 dialog 파일을 flowchart로 보여 주는 웹 viewer다(Rea
 
 Tutorial 폴더의 120개 중 118개는 `TUT_`로 시작하고 `Start`, `TransformChamber`, `Lab`, `LowerDeck`, `UpperDeck`, `Helm` 같은 이름이 붙어 있다. stat 프로젝트가 다루는 Nautiloid 장면이 여기에 해당하는 것으로 보인다.
 
-## 아직 없는 것, 정하지 않은 것
+## 결정
 
-dialog JSON 자체는 아직 없고, 어떻게 구할지 정하지 않았다. 이 자료를 프로젝트에서 쓸지, 쓴다면 어디에 쓸지도 정하지 않았다.
+2026-11-16에 이 자료는 쓰지 않기로 했다. 지금 가진 데이터로 수업 프로젝트를 하기에 충분해서 dialog JSON은 구하지 않는다. 가져온 파일은 `data/raw/bg3-dialog-flowchart/`에 로컬 참고용으로만 남아 있다.

@@ -1,9 +1,9 @@
 """Print a profile of the raw EN-KO sheet.
 
-The numbers in the data section of nlp_project/README.md come from this script.
+The numbers in the data section of README.md come from this script.
 
 Usage:
-    python nlp_project/scripts/inspect_data.py [path/to/raw.xlsx or .csv]
+    python scripts/inspect_data.py [path/to/raw.xlsx or .csv]
 """
 
 from __future__ import annotations

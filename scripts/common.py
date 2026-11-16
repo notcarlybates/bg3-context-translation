@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW = REPO_ROOT / "data" / "raw" / "BG3_EN-KO_Bilingual.xlsx"
 SHEET = "EN-KO 대조"
 

@@ -2,10 +2,10 @@
 
 Status: stub. Nothing is implemented yet.
 
-Input:  nlp_project/data/ test file, English side only
-Output: nlp_project/outputs/ LLM translations (git-ignored)
+Input:  data/processed/ test file, English side only
+Output: outputs/ LLM translations (git-ignored)
 
-To decide before implementing (see nlp_project/README.md):
+To decide before implementing (see README.md):
 - which LLM
 - the prompt
 """

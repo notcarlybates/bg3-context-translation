@@ -2,10 +2,10 @@
 
 Status: stub. Nothing is implemented yet.
 
-Input:  nlp_project/data/ train and dev files
-Output: nlp_project/outputs/ checkpoint and test-set translations (git-ignored)
+Input:  data/processed/ train and dev files
+Output: outputs/ checkpoint and test-set translations (git-ignored)
 
-To decide before implementing (see nlp_project/README.md):
+To decide before implementing (see README.md):
 - which pretrained MT model to start from
 - where training runs and how long it may take
 """

@@ -1,5 +1,11 @@
+# Game text is copyrighted: raw data, processed data and model outputs stay local.
 data/raw/*
 !data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
 .DS_Store
 __pycache__/
 *.Rhistory

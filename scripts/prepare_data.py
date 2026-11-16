@@ -3,9 +3,9 @@
 Status: stub. Nothing is implemented yet.
 
 Input:  data/raw/BG3_EN-KO_Bilingual.xlsx (through common.load_raw)
-Output: nlp_project/data/ train, dev and test files (git-ignored)
+Output: data/processed/ train, dev and test files (git-ignored)
 
-To decide before implementing (see nlp_project/README.md):
+To decide before implementing (see README.md):
 - which rows to use (dialogue only, or UI and tooltip text as well)
 - what to do with inline tags and placeholders
 - how to split, given that the same English string appears on several rows

@@ -1,21 +1,12 @@
-# Guide for an agent working on this repo
+# Guide for an agent working on this branch
 
-Read `README.md` first. Key facts that are easy to get wrong:
+The `NLP` branch is the CS6120 NLP final project (solo): a Baldur's Gate 3 English-to-Korean translator fine-tuned from an existing MT model, compared against a general-purpose LLM. Read `README.md` first. The CS7200 stat experiment lives on `main`. This branch is not meant to be merged with it, and the stat rules on `main` (three conditions, CLMM analysis) do not apply here.
 
-1. **The raw export has no speaker, scene, or order data.** Rows are sorted by text handle. Scene order and speakers in `scripts/scene_lines.py` were reconstructed by hand from the reference video (https://www.youtube.com/watch?v=50xcF-9uXn4). Don't assume adjacent rows in the CSV belong together.
-2. **Row number = the `번호` column**, not the CSV line index. Many English lines exist in near-identical variants (different origin characters); always check you picked the right variant.
-3. **Never feed `Reference_KO` (official Korean) to a translation model.** It would leak the answer.
-4. **Keep the three conditions identical except for the added context.** Same line IDs, same model, same prompt template apart from the context fields. Anything added to Condition 1 (e.g. previous lines, running summary) must also go into Condition 2.
-5. **Condition 1 profiles and scene summary are AI-drafted.** Don't describe them as translator-written unless a human has reviewed them.
-6. **Analysis is ordinal.** Use `analysis/clmm_analysis.R` (CLMM, logit link). Don't run a standard ANOVA or t-test on the 1–7 scores as the main analysis.
-7. **Don't commit the raw export** (`data/raw/` is git-ignored). Keep the repo private; it contains copyrighted game text.
-
-Rebuild the dataset with:
-
-```bash
-python scripts/build_scene_sets.py "data/raw/EN-KO 대조-Table 1.csv" data/BG3_Nautiloid_Scene_Sets.xlsx
-```
-
-## NLP branch
-
-Work under `nlp_project/` is a separate class project (CS6120 NLP final project). For anything in `nlp_project/`, read `nlp_project/CLAUDE.md` and `nlp_project/README.md` first. Rules 3 to 6 above describe the CS7200 stat experiment and do not carry over to `nlp_project/` as written.
+1. **Raw data is `data/raw/BG3_EN-KO_Bilingual.xlsx`**, sheet `EN-KO 대조`, 232,878 rows. Load it with `load_raw` in `scripts/common.py`, which also accepts a CSV export of the same sheet. Column names and status values are defined there.
+2. **Rows are sorted by handle and carry no speaker, scene, or order.** Adjacent rows are unrelated. The row number is the `번호` column, not the line index of the file.
+3. **Only rows with `상태` = `번역됨` (217,803) have a usable Korean side.** The same English string often sits on several rows (51,709 rows), sometimes with different Korean (1,860 strings).
+4. **Official Korean is the training data and the evaluation reference.** Test-set Korean must never reach a model, through training data or through a prompt.
+5. **Never commit game text.** `data/raw/`, `data/processed/` and `outputs/` are git-ignored. Keep the repo private.
+6. **Do not fill in undecided choices.** Models, prompts, row selection, split and metrics are listed as open in `README.md`. Ask the user instead of picking one. In `README.md`, record only what the user has decided or said, plus measured facts about the data.
+7. **Docs are in Korean with English NLP terms. Code and comments are in English.** No em-dashes.
+8. **`data/raw/bg3-dialog-flowchart/` is local reference material** copied from a repo without a license, so never commit it. The user decided not to use dialog structure for this project (see `docs/dialog-flowchart.md`).
