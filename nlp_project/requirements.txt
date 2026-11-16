@@ -1,0 +1,4 @@
+# Needed for nlp_project/scripts/inspect_data.py.
+# Modeling and evaluation libraries get added once the models and metrics are decided.
+pandas
+openpyxl

@@ -15,3 +15,7 @@ Rebuild the dataset with:
 ```bash
 python scripts/build_scene_sets.py "data/raw/EN-KO 대조-Table 1.csv" data/BG3_Nautiloid_Scene_Sets.xlsx
 ```
+
+## NLP branch
+
+Work under `nlp_project/` is a separate class project (CS6120 NLP final project). For anything in `nlp_project/`, read `nlp_project/CLAUDE.md` and `nlp_project/README.md` first. Rules 3 to 6 above describe the CS7200 stat experiment and do not carry over to `nlp_project/` as written.
