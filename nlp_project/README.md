@@ -14,13 +14,13 @@ CS6120 NLP 수업 final project를 위한 폴더다. `main` 브랜치의 CS7200 
 
 데이터는 Baldur's Gate 3 공식 영한 localization 대조 시트다. handle 기준으로 영어와 한국어가 정렬되어 있고 총 232,878줄이며 대사, UI, tooltip 등이 섞여 있다. stat 프로젝트는 약 100문장으로 실험하지만 NLP 쪽은 거기에 묶이지 않고 전체 데이터를 쓴다.
 
-평가는 수업에서 배운 BLEU와 BERT 기반 지표를 쓰는 쪽으로 갈 것 같다. 확정은 아니다.
+어떤 모델을 fine-tuning할지와 평가를 무엇으로 할지는 아직 정하지 않았고, 작은 pilot을 돌려 보고 정한다. 평가는 수업에서 배운 BLEU와 BERT 기반 지표를 쓰는 쪽으로 갈 것 같다.
 
-## 고려 중인 것
+제목 후보와 proposal에 쓴 문구는 `docs/proposal.md`에 있다.
 
-fine-tuning만 하는 것은 부족하다고 느껴서, dialog 파일에서 화자 정보 등을 뽑아 데이터에 더하는 것을 고려하고 있다.
+## 빼기로 한 것
 
-교수에게서 topic modeling과 qualitative review 정도만 해도 괜찮다는 허락은 받아 두었다. 그렇게 하기로 정한 것은 아니다.
+topic modeling 방향, 위키 용어집 조건, 화자 token 조건은 뺐다. 화자 정보(dialog 파일에서 뽑아 데이터에 더하는 것)는 한때 고려했지만 두 시스템만 비교하기로 하면서 뺐다. topic modeling은 교수에게서 topic modeling과 qualitative review 정도만 해도 괜찮다는 허락을 받아 둔 상태다.
 
 ## 아직 정하지 않은 것
 
@@ -50,6 +50,10 @@ markup이 섞여 있다. 16.0%의 줄에 `<i>`, `<b>`, `<br>`, `<LSTag>` 같은 
 
 텍스트 종류(대사, UI, tooltip)를 알려 주는 컬럼은 없다. 단순 규칙으로 대략 나눠 보면 tag나 placeholder가 있는 줄이 36,116, narration이 9,792, 3단어 이하의 짧은 줄(이름, UI, 짧은 대사)이 39,354, 그 밖의 문장형 줄이 132,541이다. 휴리스틱이라 실제 종류와 정확히 맞지는 않는다.
 
+## 외부 자료
+
+`data/raw/bg3-dialog-flowchart/`에 bg3-dialog-flowchart 레포에서 가져온 dialog 목록과 dialog JSON 구조 정의가 있다(2026-11-16). 원본 시트에 없는 화자, 장면, 순서 정보가 dialog JSON에 들어 있다는 것을 알 수 있다. dialog JSON 자체는 아직 없고, 이 자료를 쓸지도 정하지 않았다. 자세한 내용은 `docs/dialog-flowchart.md`에 있다.
+
 ## 폴더 구성
 
 ```
@@ -57,6 +61,9 @@ nlp_project/
   README.md            이 문서
   CLAUDE.md            이 폴더에서 일하는 agent용 메모
   requirements.txt     지금은 데이터 확인에 필요한 것만 있음
+  docs/
+    proposal.md          proposal에 쓴 제목 후보와 문구
+    dialog-flowchart.md  bg3-dialog-flowchart에서 가져온 자료 정리
   scripts/
     common.py          원본 위치, 컬럼 이름, loader
     inspect_data.py    원본을 읽어 위 숫자를 출력 (동작함)

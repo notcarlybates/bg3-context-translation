@@ -10,3 +10,4 @@ This folder is a separate class project (CS6120 NLP final project, solo) that li
 6. **Never commit game text.** `data/raw/`, `nlp_project/data/` and `nlp_project/outputs/` are git-ignored. Keep the repo private.
 7. **Do not fill in undecided choices.** Models, prompts, row selection, split and metrics are listed as open in `nlp_project/README.md`. Ask the user instead of picking one. In `nlp_project/README.md`, record only what the user has decided or said, plus measured facts about the data.
 8. **Docs are in Korean with English NLP terms. Code and comments are in English.** No em-dashes.
+9. **External reference material sits in `data/raw/bg3-dialog-flowchart/`.** It was copied from a repo without a license, so never commit it. `nlp_project/docs/dialog-flowchart.md` explains what it contains. The per-dialog JSON files it describes are not downloaded, and whether to use dialog structure at all is undecided.
