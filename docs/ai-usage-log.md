@@ -25,6 +25,7 @@
 | 하위 폴더 대신 브랜치 자체를 NLP 프로젝트로 재구성 | infrastructure | 파일 이동, `CLAUDE.md`와 `.gitignore` 다시 작성 |
 | 수업 AI policy 요약. BERT가 번역에 맞는지 질문 | 개념 설명 | 없음 (대화) |
 | Proposal대로 가는 전체 계획과 현실적인 AI 사용 선 정하기 | 계획 정리 | `TODO.md`, 이 기록, README와 `CLAUDE.md` 수정 |
+| AI 사용 선 조정: LLM API 호출 같은 기본 코드는 Claude가 생성하기로 함 | 계획 정리 | `TODO.md`, `CLAUDE.md`, README 수정 |
 
 ### 이전 세션 (날짜 미확인), Claude chat
 

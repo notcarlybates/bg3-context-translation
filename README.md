@@ -32,7 +32,7 @@ fine-tuning할 MT 모델, 비교할 LLM과 prompt, 데이터에서 어떤 줄을
 
 ## AI 사용
 
-수업의 AI Tool Usage Policy를 기준으로 하되 현실적인 선에서 쓴다. 핵심 흐름은 직접 배우면서 쓰고 Claude에게 전부 맡기지 않는다. 역할 분담은 `TODO.md`에, 사용 기록은 `docs/ai-usage-log.md`에 있다.
+수업의 AI Tool Usage Policy를 기준으로 하되 현실적인 선에서 쓴다. 핵심 흐름은 직접 배우면서 쓰고 Claude에게 전부 맡기지 않는다. LLM API 호출 같은 기본 코드는 Claude에게 생성을 맡기고, 한 줄씩 이해한 뒤 쓴다. 역할 분담은 `TODO.md`에, 사용 기록은 `docs/ai-usage-log.md`에 있다.
 
 ## 데이터에서 확인한 사실
 

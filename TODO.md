@@ -4,7 +4,7 @@ CS6120 final project. Proposal대로 간다: fine-tuning한 전용 MT vs 범용 
 
 마감은 12월 첫째 주. 아래 날짜는 12/4쯤 마감이라고 보고 잡은 목표이고, 정확한 마감일을 확인하면 맞춘다.
 
-표시: **[나]** 직접 결정하거나 직접 작성. **[같이]** 내가 쓰고 Claude가 설명, debugging, review. **[Claude]** infrastructure와 boilerplate.
+표시: **[나]** 직접 결정하거나 직접 작성. **[같이]** 내가 쓰고 Claude가 설명, debugging, review. **[Claude]** infrastructure와 boilerplate (API 호출 같은 기본 코드 포함). Claude가 쓴 코드는 한 줄씩 읽고 이해한 뒤 쓴다.
 
 ## M0. 토대 (완료, 11/16)
 
@@ -40,7 +40,8 @@ CS6120 final project. Proposal대로 간다: fine-tuning한 전용 MT vs 범용 
 
 ## M4. LLM 번역과 평가 (목표 11/28 토)
 
-- [ ] [같이] `scripts/translate_llm.py` 작성, 같은 test 줄을 LLM으로 번역
+- [ ] [Claude] `scripts/translate_llm.py`의 API 호출, 재시도, 결과 저장 부분 작성
+- [ ] [나] prompt와 설정을 넣고 같은 test 줄을 LLM으로 번역
 - [ ] [같이] `scripts/evaluate.py` 작성: BLEU, BERTScore
 - [ ] [나] 결과 표 만들기, 두 시스템이 다르게 번역한 예시 고르기
 
