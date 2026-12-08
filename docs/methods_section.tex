@@ -1,0 +1,68 @@
+\section{Methods}
+\label{sec:methods}
+\paragraph{Translation conditions.}
+Each of the 100 dialogue lines is translated under three conditions that differ in the context given to the LLM.
+\begin{description}
+  \item[Baseline:] The English dialogue text only, reflecting the current per-line translation of game files.
+  \item[Condition 1 (translator context):] The English dialogue text with game context written by the game translators, such as character personality, tone, and relationships.
+  \item[Condition 2 (multimodal engine):] The English dialogue text processed by our multimodal translation engine, which retrieves game lore and terminology from a vector database through RAG and takes in gameplay frames from the dialogue scene.
+\end{description}
+
+\paragraph{Analysis overview.}
+The planned analysis has three parts. The first is to fit an ordered probit model to the scores and test whether Condition~2 differs from the Baseline and from Condition~1. The second is to visualize the fitted model. The third is to compare these results with an analysis that treats the scores as numeric values.
+
+% ============================================================
+\subsection{Ordered Probit Model}
+\label{sec:methods-po}
+
+A standard way to compare three conditions is a one-way ANOVA, but our scores violate one of its assumptions. ANOVA assumes normally distributed errors, which requires a continuous response. Our scores are ordinal with seven categories, so they are discrete, bounded between 1 and 7, and the distance between adjacent scores is not known to be equal.
+
+We therefore use an ordered probit model, which is designed for ordinal responses. Instead of treating the scores as numeric values, the model assumes that each translation has a true quality on a continuous scale, which cannot be observed directly. The score from 1 to 7 only tells us which of seven ranges on that scale the quality falls into. The ranges are separated by six cutoffs, which are estimated from the data and are not constrained to be equally spaced.
+
+The model describes each condition by how much it shifts this quality relative to the Baseline:
+\begin{equation}
+  \label{eq:latent}
+  Q_i = \beta_1 x_{i1} + \beta_2 x_{i2} + \varepsilon_i, \qquad \varepsilon_i \overset{\text{iid}}{\sim} N(0, 1)
+\end{equation}
+where $Q_i$ is the unobserved quality behind the $i$-th score, $x_{i1} = 1$ if the translation comes from Condition~1 and $0$ otherwise, $x_{i2}$ is defined in the same way for Condition~2, and $\varepsilon_i$ is random variation. The intercept is fixed at 0 and the error standard deviation at 1, because they cannot be separated from the cutoffs. The Baseline is the reference with a shift of zero, so $\beta_1$ and $\beta_2$ are the shifts of Condition~1 and Condition~2. A larger shift places more translations above the higher cutoffs, which makes high scores more likely. The model assumes that a condition shifts quality by the same amount at every cutoff. This allows the effect of each condition to be summarized by a single number. We will check this assumption by fitting a separate binary probit at each cutoff and comparing the shift estimates.
+
+Fitting the model gives estimates of the six cutoffs and of the two shifts. The shifts are the quantities of interest, since they indicate which condition produces better translations and by how much.
+
+The cumulative probabilities are defined as follows, where $Y_i$ is the $i$-th score, $c_k$ is the $k$-th cutoff ($c_0 = -\infty$, $c_7 = \infty$), and $\Phi$ is the standard normal CDF:
+\begin{align}
+P\{Y_i \le k\} &= P\{Q_i < c_k\} = P\{\beta_1 x_{i1} + \beta_2 x_{i2} + \varepsilon_i < c_k\} \nonumber \\
+&= P\{\varepsilon_i < c_k - \beta_1 x_{i1} - \beta_2 x_{i2}\} \nonumber \\
+&= \Phi\left(c_k - \beta_1 x_{i1} - \beta_2 x_{i2}\right) \label{eq:cutoff}
+\end{align}
+
+We must fit by maximum likelihood \eqref{eq:lik} to maximize the log likelihood \eqref{eq:loglik} over $c_1$--$c_6$, $\beta_1$, $\beta_2$.
+\begin{equation}
+  L = \prod_{i=1}^{900} P\{Y_i = y_i\}, \qquad P\{Y_i = k\} = P\{Y_i \le k\} - P\{Y_i \le k-1\} \label{eq:lik}
+\end{equation}
+\begin{equation}
+  \log L = \sum_{i=1}^{900} \log P\{Y_i = y_i\} \label{eq:loglik}
+\end{equation}
+
+\paragraph{Testing differences between conditions.}
+Our research question comes down to two comparisons, each stated with the shifts in Eq.~\eqref{eq:latent}:
+\begin{align}
+  &\text{Condition 2 vs.\ Baseline:}    & H_0 &: \beta_2 = 0,       & H_a &: \beta_2 \neq 0, \\
+  &\text{Condition 2 vs.\ Condition 1:} & H_0 &: \beta_2 = \beta_1, & H_a &: \beta_2 \neq \beta_1.
+\end{align}
+Each hypothesis will be tested with a likelihood ratio test \eqref{eq:lr}, which compares two versions of the model fit to the same 900 scores. In the full model, each condition has its own shift. In the reduced model, the two conditions being compared are given a single label, so they are forced to share one shift. We refit the reduced model and its cutoffs by maximum likelihood and compute
+\begin{equation}
+  S = 2\left[\log L(\text{full model}) - \log L(\text{reduced})\right] \label{eq:lr}
+\end{equation}
+which we compare to $\chi^2$ with $\mathrm{df} = 1$, using the $p$-value
+\begin{equation}
+  p = P\left(\chi^2_{\mathrm{df}} \ge S\right) \label{eq:pval}
+\end{equation}
+If the reduced model explains the scores clearly worse than the full model, the two conditions differ. The test turns this gap into a p-value, and we reject $H_0$ when the p-value is below $\alpha = 0.05/2$, which adjusts for making two comparisons.
+
+% ============================================================
+\subsection{Visualization}
+After fitting the model, we will visualize it. The estimated shifts are numbers on an unobserved scale, so they are hard to interpret on their own. We will therefore plot how likely each score from 1 to 7 is under each condition according to the model. This shows the result on the original score scale: if Condition~2 is better, high scores become more likely and low scores less likely than under the other conditions.
+
+% ============================================================
+\subsection{Comparison with a Continuous Treatment}
+Finally, we will examine what changes when the same scores are treated as continuous, as in prior work on game translation~\cite{zhao2025sunwukong}. We will fit a one-way ANOVA with the three conditions to the scores as numeric values. This analysis rests on assumptions that our scores do not meet: it treats the distance between adjacent scores as equal, and it assumes normally distributed errors with constant variance, although the scores are discrete and bounded. The ordered probit model avoids both by estimating the cutoffs from the data and by modeling the probability of each score. We will apply the two analyses to the same comparisons, Condition~2 against the Baseline and against Condition~1, and examine whether the violated assumptions change the conclusions or the strength of the evidence.
